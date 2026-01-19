@@ -1,0 +1,5 @@
+- [x] Modify TherapistSessionOverview.js to display completed sessions directly
+- [x] Remove summary container and modal functionality
+- [x] Add FlatList to show completed sessions with patient details
+- [x] Update title to "Completed Sessions"
+- [x] Remove unused state and functions
