@@ -34,7 +34,6 @@ Manage session history
 <img src="screenshots/therapistdashboard.PNG" width="250"/>
 <img src="screenshots/therapistschedule.PNG" width="250"/>
 <img src="screenshots/userdashboard.PNG" width="250"/>
-
 </p>
 🛠 Tech Stack
 Technology	Purpose
