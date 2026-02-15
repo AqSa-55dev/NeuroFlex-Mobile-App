@@ -20,6 +20,7 @@
     "@react-navigation/native-stack": "^7.9.0",
     "@react-navigation/stack": "^7.6.12",
     "expo": "~54.0.30",
+    "expo-auth-session": "~7.0.10",
     "expo-checkbox": "~5.0.8",
     "expo-constants": "~18.0.12",
     "expo-document-picker": "^14.0.8",
@@ -29,13 +30,14 @@
     "expo-image-picker": "~17.0.10",
     "expo-linear-gradient": "^15.0.8",
     "expo-linking": "~8.0.11",
+    "expo-random": "^14.0.1",
     "expo-router": "~6.0.21",
     "expo-splash-screen": "~31.0.13",
     "expo-status-bar": "~3.0.9",
     "expo-symbols": "~1.0.8",
     "expo-system-ui": "~6.0.9",
     "expo-web-browser": "~15.0.10",
-    "firebase": "^12.6.0",
+    "firebase": "^12.8.0",
     "lucide-react-native": "^0.562.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
@@ -48,7 +50,8 @@
     "react-native-safe-area-context": "~5.6.0",
     "react-native-screens": "~4.16.0",
     "react-native-web": "~0.21.0",
-    "react-native-worklets": "0.5.1"
+    "react-native-worklets": "0.5.1",
+    "undefined": "expo-auth-session/providers/google"
   },
   "devDependencies": {
     "@types/react": "~19.1.0",

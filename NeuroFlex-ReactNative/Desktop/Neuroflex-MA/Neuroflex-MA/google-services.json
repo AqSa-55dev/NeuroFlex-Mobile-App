@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "258876588783",
+    "project_id": "neuroflex-d55ab",
+    "storage_bucket": "neuroflex-d55ab.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:258876588783:android:dc72a3116583e3c7dd511a",
+        "android_client_info": {
+          "package_name": "com.example.think_trek"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "258876588783-hp2p28fn95tcfdavj8g7ikcpibfrbgeb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDB2DNvVDLpR-1pROJgPFDRA16j-ls07bE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "258876588783-hp2p28fn95tcfdavj8g7ikcpibfrbgeb.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "258876588783-19q0ttspd38afph6h8gc7tdjqvphbdbd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.thinkTrek"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:258876588783:android:67fed225e28b763cdd511a",
+        "android_client_info": {
+          "package_name": "com.neuroflex.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "258876588783-hp2p28fn95tcfdavj8g7ikcpibfrbgeb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDB2DNvVDLpR-1pROJgPFDRA16j-ls07bE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "258876588783-hp2p28fn95tcfdavj8g7ikcpibfrbgeb.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "258876588783-19q0ttspd38afph6h8gc7tdjqvphbdbd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.thinkTrek"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

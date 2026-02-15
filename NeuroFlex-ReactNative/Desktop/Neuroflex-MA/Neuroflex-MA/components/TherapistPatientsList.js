@@ -89,9 +89,16 @@ const TherapistPatientsList = ({ navigation }) => {
       [
         { text: "Cancel", style: "cancel" },
         { text: "Confirm", onPress: async () => {
-            const bRef = doc(db, 'bookings', bookingId);
-            await updateDoc(bRef, { status: newStatus });
-            fetchBookings(auth.currentUser.uid);
+            try {
+              const bRef = doc(db, 'bookings', bookingId);
+              await updateDoc(bRef, { status: newStatus });
+              setActiveFilter(newStatus); // Switch to the new status filter to show the updated request
+              fetchBookings(auth.currentUser.uid);
+              Alert.alert("Success", `Session marked as ${newStatus}.`);
+            } catch (error) {
+              console.error("Error updating status:", error);
+              Alert.alert("Error", "Failed to update session status. Please try again.");
+            }
         }}
       ]
     );
@@ -128,7 +135,7 @@ const TherapistPatientsList = ({ navigation }) => {
             </TouchableOpacity>
           </>
         )}
-
+{/*
         {booking.status === 'accepted' && (
           <TouchableOpacity 
             style={styles.goldButtonSmall} 
@@ -137,7 +144,7 @@ const TherapistPatientsList = ({ navigation }) => {
             <Text style={styles.buttonTextSmall}>Start Game</Text>
           </TouchableOpacity>
         )}
-
+*/}
         <TouchableOpacity 
           style={[styles.goldButtonSmall, styles.viewProfileBtn]} 
           onPress={() => { setSelectedPatient(booking); setProfileModalVisible(true); }}

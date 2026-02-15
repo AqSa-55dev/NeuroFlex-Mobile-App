@@ -1,250 +1,155 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, ActivityIndicator } from 'react-native';
-import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
-import { auth, db } from '../firebaseConfig';
-import { doc, setDoc } from 'firebase/firestore';
-import { useNavigation } from '@react-navigation/native';
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+  ActivityIndicator,
+} from 'react-native';
 
-const Signup = () => {
-  const [role, setRole] = useState('');
-  const [patientName, setPatientName] = useState('');
-  const [therapistName, setTherapistName] = useState('');
+import { Ionicons } from '@expo/vector-icons';
+import { getAuth, createUserWithEmailAndPassword, signOut } from 'firebase/auth';
+import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import { useRouter } from 'expo-router';
+import { auth } from './../firebaseConfig';
+import { db } from './../firebaseConfig';
+console.log('🔥 Firebase Auth:', auth);
+console.log('🔥 Firebase Firestore:', db);
+
+console.log('🔥 SIGNUP SCREEN LOADED 🔥');
+
+export default function SignupScreen() {
+  const router = useRouter();
+  const auth = getAuth();
+  const db = getFirestore();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [specialization, setSpecialization] = useState('');
-  const [license, setLicense] = useState('');
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [dateOfBirth, setDateOfBirth] = useState('');
-  const [gender, setGender] = useState('');
-  const [address, setAddress] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [role, setRole] = useState('');
   const [loading, setLoading] = useState(false);
-  
-  // Validation State
-  const [errors, setErrors] = useState({});
-  const navigation = useNavigation();
 
-  const validateForm = () => {
-    let newErrors = {};
+  // 🔥 FORCE LOGOUT WHEN SIGNUP LOADS
+  useEffect(() => {
+    signOut(auth).catch(() => {});
+  }, []);
 
-    // Basic Fields
-    if (!email) newErrors.email = "Email is required";
-    else if (!/\S+@\S+\.\S+/.test(email)) newErrors.email = "Invalid email format";
-    
-    if (!password) newErrors.password = "Password is required";
-    else if (password.length < 6) newErrors.password = "Min 6 characters required";
-
-    if (password !== confirmPassword) newErrors.confirmPassword = "Passwords do not match";
-
-    // Role Specific
-    if (role === 'patient' && !patientName) newErrors.name = "Name is required";
-    
-    if (role === 'therapist') {
-      if (!therapistName) newErrors.name = "Name is required";
-      if (!specialization) newErrors.specialization = "Specialization is required";
-      if (!license) newErrors.license = "License is required";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  const rules = {
+    length: password.length >= 8,
+    upper: /[A-Z]/.test(password),
+    lower: /[a-z]/.test(password),
+    number: /\d/.test(password),
+    special: /[@$!%*?&]/.test(password),
   };
 
+  const strengthCount = Object.values(rules).filter(Boolean).length;
+
   const handleSignup = async () => {
-    if (!role) {
-      Alert.alert('Error', 'Please select a role: Patient or Therapist.');
+    console.log('🟢 SIGNUP BUTTON PRESSED');
+
+    if (!email || !password || !role) {
+      Alert.alert('Error', 'Please fill all fields');
       return;
     }
 
-    if (!validateForm()) return;
+    if (strengthCount < 5) {
+      Alert.alert('Error', 'Password is too weak');
+      return;
+    }
 
     setLoading(true);
+
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
+      const res = await createUserWithEmailAndPassword(auth, email, password);
 
-      await updateProfile(user, {
-        displayName: role === 'patient' ? patientName : therapistName,
-      });
-
-      const userDocRef = doc(db, 'users', user.uid);
-      await setDoc(userDocRef, {
-        role,
-        name: role === 'patient' ? patientName : therapistName,
+      await setDoc(doc(db, 'users', res.user.uid), {
+        uid: res.user.uid,
         email,
-        phoneNumber,
-        dateOfBirth,
-        gender,
-        address,
-        ...(role === 'therapist' && { specialization, license }),
+        role,
         createdAt: new Date(),
       });
 
-      Alert.alert('Success', 'Account created successfully!', [
-        { text: 'OK', onPress: () => navigation.navigate(role === 'therapist' ? 'TherapistDashboard' : 'UserDashboard') },
+      Alert.alert('Success', 'Account created successfully 🎉', [
+        {
+          text: 'Go to Login',
+          onPress: async () => {
+            await signOut(auth);
+            router.replace('login');
+          },          
+        },
       ]);
-    } catch (error) {
-      Alert.alert('Signup Error', error.message);
+    } catch (e) {
+      Alert.alert('Signup Failed', e.message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <View style={styles.container}>
       <Text style={styles.title}>Create Account</Text>
 
       {!role && (
-        <View style={styles.roleSelection}>
-          <TouchableOpacity style={styles.roleButton} onPress={() => setRole('patient')}>
-            <Text style={styles.roleButtonText}>Sign up as Patient</Text>
+        <>
+          <TouchableOpacity style={styles.roleBtn} onPress={() => setRole('patient')}>
+            <Text style={styles.roleText}>Sign up as Patient</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.roleButton} onPress={() => setRole('therapist')}>
-            <Text style={styles.roleButtonText}>Sign up as Therapist</Text>
+
+          <TouchableOpacity style={styles.roleBtn} onPress={() => setRole('therapist')}>
+            <Text style={styles.roleText}>Sign up as Therapist</Text>
           </TouchableOpacity>
-        </View>
+        </>
       )}
 
       {role && (
-        <View>
+        <>
           <TextInput
-            style={[styles.input, errors.name && { borderColor: '#ff6b6b' }]}
-            placeholder="Name"
-            value={role === 'patient' ? patientName : therapistName}
-            onChangeText={(text) => {
-                role === 'patient' ? setPatientName(text) : setTherapistName(text);
-                if (errors.name) setErrors({...errors, name: null});
-            }}
-          />
-          <TextInput
-            style={[styles.input, errors.email && { borderColor: '#ff6b6b' }]}
+            style={styles.input}
             placeholder="Email"
-            keyboardType="email-address"
-            autoCapitalize="none"
             value={email}
-            onChangeText={(text) => {
-                setEmail(text);
-                if (errors.email) setErrors({...errors, email: null});
-            }}
-          />
-          <TextInput
-            style={[styles.input, errors.password && { borderColor: '#ff6b6b' }]}
-            placeholder="Password"
-            secureTextEntry
-            value={password}
-            onChangeText={(text) => {
-                setPassword(text);
-                if (errors.password) setErrors({...errors, password: null});
-            }}
-          />
-          <TextInput
-            style={[styles.input, errors.confirmPassword && { borderColor: '#ff6b6b' }]}
-            placeholder="Confirm Password"
-            secureTextEntry
-            value={confirmPassword}
-            onChangeText={(text) => {
-                setConfirmPassword(text);
-                if (errors.confirmPassword) setErrors({...errors, confirmPassword: null});
-            }}
+            autoCapitalize="none"
+            onChangeText={setEmail}
           />
 
-          {role === 'therapist' && (
-            <>
-              <TextInput
-                style={[styles.input, errors.specialization && { borderColor: '#ff6b6b' }]}
-                placeholder="Specialization"
-                value={specialization}
-                onChangeText={(text) => {
-                    setSpecialization(text);
-                    if (errors.specialization) setErrors({...errors, specialization: null});
-                }}
-              />
-              <TextInput
-                style={[styles.input, errors.license && { borderColor: '#ff6b6b' }]}
-                placeholder="License Number"
-                value={license}
-                onChangeText={(text) => {
-                    setLicense(text);
-                    if (errors.license) setErrors({...errors, license: null});
-                }}
-              />
-            </>
-          )}
+          <View style={styles.passwordBox}>
+            <TextInput
+              style={{ flex: 1 }}
+              placeholder="Password"
+              secureTextEntry={!showPassword}
+              value={password}
+              onChangeText={setPassword}
+            />
+            <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+              <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={22} />
+            </TouchableOpacity>
+          </View>
 
-          <TouchableOpacity style={styles.signupButton} onPress={handleSignup} disabled={loading}>
-            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.signupButtonText}>Sign Up</Text>}
+          <TouchableOpacity
+            style={styles.btn}
+            onPress={handleSignup}
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator />
+            ) : (
+              <Text style={styles.btnText}>Create Account</Text>
+            )}
           </TouchableOpacity>
-          
-          <TouchableOpacity onPress={() => {setRole(''); setErrors({});}}>
-             <Text style={styles.loginLink}>Back to Role Selection</Text>
-          </TouchableOpacity>
-        </View>
+        </>
       )}
-    </ScrollView>
+    </View>
   );
-};
+}
 
-// Styles remain exactly as you provided
 const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    padding: 20,
-    backgroundColor: '#688580',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 40,
-    fontWeight: '700',
-    textAlign: 'center',
-    color: '#f0f8f5',
-    marginBottom: 30,
-    textShadowColor: 'rgba(0, 0, 0, 0.3)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  roleSelection: {
-    marginBottom: 25,
-  },
-  roleButton: {
-    padding: 15,
-    backgroundColor: '#bca071',
-    borderRadius: 30,
-    marginBottom: 10,
-    elevation: 4,
-  },
-  roleButtonText: {
-    color: '#333',
-    textAlign: 'center',
-    fontWeight: 'bold',
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#555',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 15,
-    backgroundColor: '#f0f8f5',
-    color: '#333',
-    fontSize: 16,
-  },
-  signupButton: {
-    padding: 15,
-    backgroundColor: '#bca071',
-    borderRadius: 30,
-    alignItems: 'center',
-    elevation: 4,
-    marginTop: 25,
-  },
-  signupButtonText: {
-    color: '#333',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-  loginLink: {
-    textAlign: 'center',
-    color: '#bca071',
-    fontWeight: 'bold',
-    marginTop: 20,
-  },
+  container: { flex: 1, justifyContent: 'center', padding: 20 },
+  title: { fontSize: 26, textAlign: 'center', marginBottom: 20 },
+  roleBtn: { padding: 15, backgroundColor: '#ccc', marginBottom: 10 },
+  roleText: { textAlign: 'center' },
+  input: { backgroundColor: '#fff', padding: 12, marginBottom: 10 },
+  passwordBox: { flexDirection: 'row', padding: 12, backgroundColor: '#fff' },
+  btn: { padding: 15, backgroundColor: '#bca071', marginTop: 20 },
+  btnText: { textAlign: 'center', fontWeight: 'bold' },
 });
-
-export default Signup;

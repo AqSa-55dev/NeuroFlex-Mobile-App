@@ -10,11 +10,11 @@ const screenWidth = Dimensions.get('window').width;
 
 const TherapistDashboard = () => {
   const [eegData, setEegData] = useState([]);
-  const [showEEG, setShowEEG] = useState(false);
+  const [showEEG] = useState(false);
   const navigation = useNavigation();
 
   useEffect(() => {
-    if (!showEEG) return; // Only fetch data when EEG is active
+    if (!showEEG) return; 
 
     const q = query(collection(db, 'eegSessions'), orderBy('timestamp', 'desc'), limit(10));
     const unsubscribe = onSnapshot(q, (snapshot) => {

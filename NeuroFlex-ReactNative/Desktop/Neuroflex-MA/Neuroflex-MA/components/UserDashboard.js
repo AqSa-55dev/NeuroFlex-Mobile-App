@@ -9,7 +9,7 @@ const UserDashboard = () => {
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.userInfo}>
-          {/* Placeholder for user profile picture and name */}
+          <Text style={{ color: '#f0f8f5', fontSize: 18, fontWeight: 'bold' }}>Hello, User!</Text>
         </View>
       </View>
       <View style={styles.content}>
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   buttonSecondary: {
-    backgroundColor: '#d6b781',
+    backgroundColor: '#bca071',
     padding: 15,
     borderRadius: 30,
     marginBottom: 10,

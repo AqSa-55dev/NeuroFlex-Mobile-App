@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { FirebaseProvider } from './contexts/FirebaseContext';
 
+import SplashScreen from './components/SplashScreen';
 // import Welcome from './pages/Welcome';
 import Login from './pages/login';
 import Signup from './pages/Signup';
@@ -40,7 +41,7 @@ export default function App() {
     <FirebaseProvider>
       <NavigationContainer>
         <Stack.Navigator
-          initialRouteName="Login"
+          initialRouteName="SplashScreen"
           screenOptions={{
             headerShown: true,
             headerStyle: { backgroundColor: '#466e6a' },
@@ -48,6 +49,7 @@ export default function App() {
             headerTitleStyle: { color: '#f0f8f5' },
           }}
         >
+        <Stack.Screen name="SplashScreen" component={SplashScreen} options={{ headerShown: false }} />
         {/* <Stack.Screen name="Welcome" component={Welcome} /> */}
         <Stack.Screen name="Login" component={Login} />
         <Stack.Screen name="Signup" component={Signup} />
