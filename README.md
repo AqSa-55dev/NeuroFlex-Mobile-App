@@ -29,10 +29,6 @@ View patient details
 
 Manage session history
 📱 App Screenshots
-<p align="center">
-  <img src="C:\Users\hp\Desktop\React-NeuroFlex\NeuroFlex-ReactNative\Desktop\Neuroflex-MA\Neuroflex-MA\screenshots\Therapist_Schedule.PNG" width="250"/>
-  <img src="C:\Users\hp\Desktop\React-NeuroFlex\NeuroFlex-ReactNative\Desktop\Neuroflex-MA\Neuroflex-MA\screenshots\Patient_List.PNG" width="250"/>
-</p>
 🛠 Tech Stack
 Technology	Purpose
 React Native (Expo)	Mobile App Development
