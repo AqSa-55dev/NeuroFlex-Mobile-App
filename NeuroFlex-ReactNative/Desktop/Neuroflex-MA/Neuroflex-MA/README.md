@@ -1,59 +1,64 @@
-🧠 NeuroFlex
+🧠 NeuroFlex – Mental Health Therapy App
 
-NeuroFlex is a mental health therapy management mobile application built using React Native and Firebase.
-It allows patients to book therapy sessions and therapists to manage session requests easily.
+NeuroFlex is a modern mental health therapy management mobile application built using React Native (Expo) and Firebase.
 
-📱 Features
-👤 Patient Side
+It allows patients to book therapy sessions and therapists to manage requests in an organized and efficient way.
 
-Create account / Login
+🚀 Features
+👤 Patient Panel
+
+Secure Login & Signup
 
 View therapist profiles
 
 Book therapy sessions
 
-Add reason, date, and time for session
+Add session reason, date, and time
 
-Track session status (Pending / Accepted / Rejected)
+Track booking status (Pending / Accepted / Rejected)
 
-🧑‍⚕️ Therapist Side
+🧑‍⚕️ Therapist Panel
 
 View all booking requests
 
-Accept or reject session requests
+Accept or Reject requests
+
+Accepted sessions sorted by latest
 
 View patient details
 
-See accepted sessions sorted by latest first
+Manage session history
+📱 App Screenshots
+<p align="center">
+<img src="screenshots\patientlist.PNG" width="250"/>
+<img src="screenshots/therapistdashboard.PNG" width="250"/>
+<img src="screenshots/therapistschedule.PNG" width="250"/>
+<img src="screenshots/userdashboard.PNG" width="250"/>
 
-Manage upcoming sessions
-
+</p>
 🛠 Tech Stack
+Technology	Purpose
+React Native (Expo)	Mobile App Development
+Firebase Authentication	User Login System
+Firestore Database	Real-time Data Storage
+React Navigation	App Navigation
+JavaScript (ES6)	Programming Language
+🔐 Login Screen
 
-React Native (Expo)
+📅 Booking Screen
 
+📋 Therapist Dashboard
+
+🏗 System Architecture
+User (Patient/Therapist)
+        ↓
+React Native (Frontend)
+        ↓
 Firebase Authentication
+        ↓
+Firestore Database
 
-Firebase Firestore
-
-React Navigation
-
-JavaScript (ES6)
-
-📂 Project Structure
-NeuroFlex/
-│
-├── screens/
-│   ├── LoginScreen.js
-│   ├── SignupScreen.js
-│   ├── PatientListScreen.js
-│   ├── TherapistDashboard.js
-│
-├── firebaseConfig.js
-├── App.js
-└── README.md
-
-📊 Database Structure (Firestore)
+📂 Firestore Structure
 users collection
 users
    └── userId
@@ -73,36 +78,42 @@ bookings
         ├── createdAt
         ├── acceptedAt
 
-🎯 Booking Flow
+🌟 Future Enhancements
 
-Patient sends booking request → status = pending
+Push Notifications
 
-Therapist:
+Video Consultation Integration
 
-Accept → status = accepted
+Online Payments
 
-Reject → status = rejected
+Therapist Rating System
 
-Accepted sessions appear in Accepted tab sorted by latest.
+AI-based mental health suggestions
 
-💡 Future Improvements
+Session analytics dashboard
 
-Push notifications
+🎓 Academic Value
 
-Video consultation integration
+This project demonstrates:
 
-Payment gateway integration
+Real-time database integration
 
-Session history tracking
+Authentication system
 
-Rating system for therapists
+Role-based access control
+
+State management
+
+Sorting and filtering logic
+
+Production-level Firebase usage
 
 👩‍💻 Author
 
 Aqsa
 Computer Science Student
-Project: Final Year / Academic Project
+Final Year Project – NeuroFlex
 
 📜 License
 
-This project is built for educational purposes.
+This project is developed for educational purposes.
