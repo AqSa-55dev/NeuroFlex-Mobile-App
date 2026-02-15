@@ -1,50 +1,108 @@
-# Welcome to your Expo app 👋
+🧠 NeuroFlex
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+NeuroFlex is a mental health therapy management mobile application built using React Native and Firebase.
+It allows patients to book therapy sessions and therapists to manage session requests easily.
 
-## Get started
+📱 Features
+👤 Patient Side
 
-1. Install dependencies
+Create account / Login
 
-   ```bash
-   npm install
-   ```
+View therapist profiles
 
-2. Start the app
+Book therapy sessions
 
-   ```bash
-   npx expo start
-   ```
+Add reason, date, and time for session
 
-In the output, you'll find options to open the app in a
+Track session status (Pending / Accepted / Rejected)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+🧑‍⚕️ Therapist Side
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+View all booking requests
 
-## Get a fresh project
+Accept or reject session requests
 
-When you're ready, run:
+View patient details
 
-```bash
-npm run reset-project
-```
+See accepted sessions sorted by latest first
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Manage upcoming sessions
 
-## Learn more
+🛠 Tech Stack
 
-To learn more about developing your project with Expo, look at the following resources:
+React Native (Expo)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Firebase Authentication
 
-## Join the community
+Firebase Firestore
 
-Join our community of developers creating universal apps.
+React Navigation
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+JavaScript (ES6)
+
+📂 Project Structure
+NeuroFlex/
+│
+├── screens/
+│   ├── LoginScreen.js
+│   ├── SignupScreen.js
+│   ├── PatientListScreen.js
+│   ├── TherapistDashboard.js
+│
+├── firebaseConfig.js
+├── App.js
+└── README.md
+
+📊 Database Structure (Firestore)
+users collection
+users
+   └── userId
+        ├── name
+        ├── email
+        ├── role (patient / therapist)
+
+bookings collection
+bookings
+   └── bookingId
+        ├── patientId
+        ├── therapistId
+        ├── reason
+        ├── date
+        ├── time
+        ├── status (pending / accepted / rejected)
+        ├── createdAt
+        ├── acceptedAt
+
+🎯 Booking Flow
+
+Patient sends booking request → status = pending
+
+Therapist:
+
+Accept → status = accepted
+
+Reject → status = rejected
+
+Accepted sessions appear in Accepted tab sorted by latest.
+
+💡 Future Improvements
+
+Push notifications
+
+Video consultation integration
+
+Payment gateway integration
+
+Session history tracking
+
+Rating system for therapists
+
+👩‍💻 Author
+
+Aqsa
+Computer Science Student
+Project: Final Year / Academic Project
+
+📜 License
+
+This project is built for educational purposes.
